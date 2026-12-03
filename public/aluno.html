@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadWeb - Aluno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="aluno.css">
+
+
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="overlay" onclick="fecharSidebar()"></div>
+
+    <aside id="sidebar" aria-label="Menu de navegação">
+        <div class="logo-area">
+            <img src="logo.png" class="logotipo" alt="TechNova Faculdade">
+        </div>
+        <nav aria-label="Menu principal">
+            <button class="nav-item" type="button" onclick="mostrarSecao('visaoGeral'); ativarNav(this); fecharSidebar()"><span></span> Visão Geral</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('enviarAtividade'); ativarNav(this); fecharSidebar()"><span></span> Enviar Atividade</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('minhasAtividades'); ativarNav(this); fecharSidebar()"><span></span> Minhas Atividades</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('detalhesAtividades'); ativarNav(this); fecharSidebar()"><span></span> Detalhes de Atividades</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('fluxoAluno'); ativarNav(this); fecharSidebar()"><span></span> Fluxo do Aluno</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('notificacoes'); ativarNav(this); fecharSidebar()"><span></span> Notificações</button>
+            <button class="nav-sair" type="button" onclick="window.location.href='/logout'">
+                <img src="sair.png" class="logosair" alt=""> Sair
+            </button>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <button class="hamburger" id="hamburger" onclick="abrirSidebar()" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <h1>Painel do Aluno</h1>
+        </header>
+
+        <!-- VISÃO GERAL -->
+        <section id="visaoGeral" class="secao content-wrapper" style="display:none;">
+            <div class="page-title-row"><h1>Visão Geral</h1></div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">Horas Concluídas</span>
+                        <span class="metric-value" id="horasConcluidas">0h</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+                        </svg>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">Meta de Horas</span>
+                        <span class="metric-value" id="metaHoras">0h</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+                        </svg>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">Seu progresso</span>
+                        <span class="metric-value" id="percentualProgresso">0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-card">
+                <div class="progress-header">
+                    <span>Seu progresso geral</span>
+                    <span id="progressLabel">0/0h</span>
+                </div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <div class="bottom-grid">
+                <div class="activities-card">
+                    <h3>Minhas atividades recentes</h3>
+                    <div id="atividadesRecentes" class="recent-list">Carregando...</div>
+                </div>
+                <div class="categories-card">
+                    <h3>Progresso por categoria</h3>
+                    <div id="progressoCategorias" class="category-list">Carregando...</div>
+                </div>
+            </div>
+            <div class="ds-grid" style="margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div class="metric-card" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
+                    <span class="metric-label">Classificação de Risco</span>
+                    <span id="dsNivelRisco" style="font-size:1.4rem;font-weight:700;">—</span>
+                    <span id="dsJustificativaRisco" style="font-size:0.82rem;color:#fff;"></span>
+                </div>
+                <div class="metric-card" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
+                    <span class="metric-label">Percentual de Conclusão</span>
+                    <span id="dsPercentualConclusao" style="font-size:1.4rem;font-weight:700;">—</span>
+                    <span style="font-size:0.82rem;color:#fff;">baseado nas horas aprovadas</span>
+                </div>
+            </div>
+            <div class="activities-card" style="margin-top:1rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                    <h3 style="margin:0;">Recomendações Automáticas</h3>
+                    <button onclick="carregarDadosDS()" style="font-size:0.8rem;padding:4px 12px;" class="btn-primary">🔄 Atualizar Insights</button>
+                </div>
+                <div id="dsRecomendacoes">Carregando...</div>
+            </div>
+            <div class="activities-card" style="margin-top:1rem;">
+                <h3>Insights do Sistema</h3>
+                <div id="dsInsights">Carregando...</div>
+            </div>
+        </section>
+
+        <!-- ENVIAR ATIVIDADE -->
+        <section id="enviarAtividade" class="secao content-wrapper" style="display:none;">
+            <h2 class="section-heading">Enviar Atividade</h2>
+            <p class="subtext">Preencha os dados da atividade realizada para validação do coordenador</p>
+            <form id="formAtividade" onsubmit="enviarAtividade(event)">
+                <div class="form-box">
+                    <label for="tituloAtividade">Nome da Atividade</label>
+                    <input type="text" id="tituloAtividade" placeholder="Ex: Curso Avançado de Python" required>
+                    <div class="form-row-grid">
+                        <div>
+                            <label for="categoriaAtividade">Categorias</label>
+                            <select id="categoriaAtividade" required>
+                                <option value="">Selecione uma categoria...</option>
+                                <option value="Monitoria">Monitoria</option>
+                                <option value="Curso de Extensão">Curso de Extensão</option>
+                                <option value="Palestra/Seminário/Congresso">Palestra/Seminário/Congresso</option>
+                                <option value="Iniciação Científica">Iniciação Científica</option>
+                                <option value="Publicação de Artigo">Publicação de Artigo</option>
+                                <option value="Estágio Extracurricular">Estágio Extracurricular</option>
+                                <option value="Certificação Técnica">Certificação Técnica</option>
+                                <option value="Ação Social/Voluntariado">Ação Social/Voluntariado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="horasAtividade">Horas</label>
+                            <input type="number" id="horasAtividade" placeholder="20h" min="1" required>
+                        </div>
+                    </div>
+                    <label for="dataAtividade">Data de Realização</label>
+                    <input type="date" id="dataAtividade" required>
+                    <label for="certificadoAtividade">Certificado (PDF)</label>
+                    <div class="upload-box" onclick="document.getElementById('certificadoAtividade').click()">
+                        <div class="upload-content">
+                            <div class="upload-icon">⬇</div>
+                            <p><span>Clique para selecionar</span> ou arraste o arquivo para cá</p>
+                            <small>Apenas arquivo PDF (máx. 10MB)</small>
+                            <p class="upload-filename" id="uploadFilename"></p>
+                        </div>
+                        <input type="file" id="certificadoAtividade" accept="application/pdf" required style="display:none;"
+                            onchange="document.getElementById('uploadFilename').textContent = this.files[0]?.name || ''">
+                    </div>
+                </div>
+                <button class="btn-primary btn-enviar" type="submit">Enviar para avaliação</button>
+            </form>
+        </section>
+
+        <!-- MINHAS ATIVIDADES -->
+        <section id="minhasAtividades" class="secao content-wrapper" style="display:none;">
+            <div class="card">
+                <div class="card-title">Minhas Atividades</div>
+                <div class="card-subtitle">Acompanhe todas as atividades que você enviou</div>
+                <div class="filter-buttons">
+                    <button class="btn-filter todos"     onclick="filtrarAtividades('todos')">Todos</button>
+                    <button class="btn-filter pendente"  onclick="filtrarAtividades('pendente')">Pendente</button>
+                    <button class="btn-filter aprovado"  onclick="filtrarAtividades('aprovado')">Aprovado</button>
+                    <button class="btn-filter reprovado" onclick="filtrarAtividades('reprovado')">Reprovado</button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="main-table">
+                        <thead>
+                            <tr>
+                                <th>Atividade</th><th>Categoria</th><th>Horas</th>
+                                <th>Status</th><th>Enviado em</th><th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaMinhasAtividades">
+                            <tr><td colspan="6">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- DETALHES DE ATIVIDADE -->
+        <section id="detalhesAtividades" class="secao content-wrapper" style="display:none;">
+            <button class="btn-voltar" onclick="mostrarSecao('minhasAtividades'); ativarNav(document.querySelector('.nav-item:nth-child(3)'))">← Voltar</button>
+            <div id="detalhesVazio">
+                <p class="detail-message">Selecione uma atividade em <strong>Minhas Atividades</strong> para ver os detalhes.</p>
+            </div>
+            <div id="detalhesAtividade" style="display:none;">
+                <div class="detail-header">
+                    <h2>Detalhes da Atividade</h2>
+                    <span class="badge-status pendente" id="detalheStatus">-</span>
+                </div>
+                <div class="detail-grid-new">
+                    <div class="inner-card">
+                        <table class="info-table">
+                            <tr><td>Nome da Atividade</td><td><span id="detalheTitulo">-</span></td></tr>
+                            <tr><td>Categoria</td><td><span id="detalheCategoria">-</span></td></tr>
+                            <tr><td>Horas</td><td><span id="detalheHoras">-</span></td></tr>
+                            <tr><td>Data de Realização</td><td><span id="detalheData">-</span></td></tr>
+                            <tr><td>Enviado em</td><td><span id="detalheEnviado">-</span></td></tr>
+                        </table>
+                    </div>
+                    <div class="inner-card">
+                        <div class="cert-title">Certificado Enviado</div>
+                        <div id="certificadoAnexo" class="certificado-card">Nenhum certificado anexado.</div>
+                    </div>
+                </div>
+                <div class="historico-card">
+                    <div class="historico-title">Histórico / Status</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-label">Atividade enviada</div>
+                            <div class="timeline-date" id="timelineData">-</div>
+                        </div>
+                        <div class="timeline-connector">
+                            <div class="timeline-line"></div>
+                            <div class="timeline-sub">Aguardando validação da coordenação</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="aviso-card">
+                    <div class="aviso-icon">!</div>
+                    <div class="aviso-text">Assim que a atividade for avaliada, o status será atualizado aqui.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLUXO DO ALUNO -->
+        <section id="fluxoAluno" class="secao content-wrapper" style="display:none;">
+            <div class="page-title">Fluxo do Aluno</div>
+            <div class="page-subtitle">Entenda as etapas do seu percurso até a certificação</div>
+            <div class="fluxo-container">
+                <div class="fluxo-row">
+                    <div class="fluxo-numero-col"><div class="fluxo-numero concluido">1</div><div class="fluxo-linha solida"></div></div>
+                    <div class="fluxo-card concluido">
+                        <div class="fluxo-icone roxo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+                        <div class="fluxo-info"><div class="fluxo-titulo">Enviar Atividades</div><div class="fluxo-desc">Envie suas atividades e comprovantes para análise da coordenação.</div></div>
+                        <div class="fluxo-direita"></div>
+                    </div>
+                </div>
+                <div class="fluxo-row">
+                    <div class="fluxo-numero-col"><div class="fluxo-numero andamento">2</div><div class="fluxo-linha tracejada"></div></div>
+                    <div class="fluxo-card andamento">
+                        <div class="fluxo-icone azul"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                        <div class="fluxo-info"><div class="fluxo-titulo">Em Análise</div><div class="fluxo-desc">A coordenação está avaliando suas atividades enviadas.</div></div>
+                        <div class="fluxo-direita"></div>
+                    </div>
+                </div>
+                <div class="fluxo-row">
+                    <div class="fluxo-numero-col"><div class="fluxo-numero concluido">3</div><div class="fluxo-linha tracejada"></div></div>
+                    <div class="fluxo-card concluido">
+                        <div class="fluxo-icone laranja"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 12 18 15 15"/><line x1="12" y1="12" x2="12" y2="18"/></svg></div>
+                        <div class="fluxo-info"><div class="fluxo-titulo">Aprovação</div><div class="fluxo-desc">Suas atividades serão aprovadas e as horas validadas.</div></div>
+                        <div class="fluxo-direita"></div>
+                    </div>
+                </div>
+                <div class="fluxo-row">
+                    <div class="fluxo-numero-col"><div class="fluxo-numero concluido">4</div><div class="fluxo-linha tracejada"></div></div>
+                    <div class="fluxo-card concluido">
+                        <div class="fluxo-icone verde"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+                        <div class="fluxo-info"><div class="fluxo-titulo">Horas Validadas</div><div class="fluxo-desc">As horas serão adicionadas ao seu progresso total.</div></div>
+                        <div class="fluxo-direita"></div>
+                    </div>
+                </div>
+                <div class="fluxo-row">
+                    <div class="fluxo-numero-col"><div class="fluxo-numero concluido">5</div></div>
+                    <div class="fluxo-card concluido">
+                        <div class="fluxo-icone lilas"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+                        <div class="fluxo-info"><div class="fluxo-titulo">Certificação</div><div class="fluxo-desc">Com a meta atingida, seu certificado estará disponível.</div></div>
+                        <div class="fluxo-direita"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTIFICAÇÕES -->
+        <section id="notificacoes" class="secao content-wrapper" style="display:none;">
+            <div class="page-title-row"><h1>Notificações</h1></div>
+            <div class="white-card">
+                <div id="listaNotificacoesAluno" class="notification-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="aluno.js"></script>
+    <script>
+        function ativarNav(el) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+        }
+        function abrirSidebar() {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('overlay').classList.add('show');
+        }
+        function fecharSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('overlay').classList.remove('show');
+        }
+        function atualizarBadgeStatus(texto) {
+            const badge = document.getElementById('detalheStatus');
+            if (!badge) return;
+            badge.classList.remove('pendente', 'aprovado', 'reprovado');
+            const t = texto.toLowerCase();
+            if (t.includes('aprovad')) badge.classList.add('aprovado');
+            else if (t.includes('reprovad')) badge.classList.add('reprovado');
+            else badge.classList.add('pendente');
+        }
+        const _badgeObserver = new MutationObserver(() => {
+            const badge = document.getElementById('detalheStatus');
+            if (badge) atualizarBadgeStatus(badge.textContent);
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+            const badge = document.getElementById('detalheStatus');
+            if (badge) _badgeObserver.observe(badge, { childList: true, characterData: true, subtree: true });
+            const timelineData = document.getElementById('timelineData');
+            const detalheEnviado = document.getElementById('detalheEnviado');
+            if (timelineData && detalheEnviado) {
+                new MutationObserver(() => {
+                    timelineData.textContent = detalheEnviado.textContent;
+                }).observe(detalheEnviado, { childList: true, characterData: true, subtree: true });
+            }
+        });
+    </script>
+</body>
+</html>

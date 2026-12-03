@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadWeb - Coordenador</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="coordenador.css">
+
+
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="overlay" onclick="fecharSidebar()"></div>
+
+    <aside id="sidebar" aria-label="Menu de navegação">
+        <div class="logo-area">
+            <img src="logo.png" class="logotipo" alt="TechNova Faculdade">
+        </div>
+        <nav aria-label="Menu principal">
+            <button class="nav-item" type="button" onclick="mostrarSecao('meusCursos'); ativarNav(this); fecharSidebar()"><span></span> Meus Cursos</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('alunos'); ativarNav(this); fecharSidebar()"><span></span> Gerenciar Alunos</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('atividades'); ativarNav(this); fecharSidebar()"><span></span> Atividades</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('validacao'); ativarNav(this); fecharSidebar()"><span></span> Validação de Atividades</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('metricas'); ativarNav(this); fecharSidebar()"><span></span> Métricas</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('notificacoes'); ativarNav(this); fecharSidebar()"><span></span> Notificações</button>
+
+            <button class="nav-sair" type="button" onclick="window.location.href='/logout'">
+                <img src="sair.png" class="logosair" alt=""> Sair
+            </button>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <button class="hamburger" id="hamburger" onclick="abrirSidebar()" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <h1>Painel do Coordenador — AcadWeb</h1>
+        </header>
+
+        <!-- ── MEUS CURSOS ── -->
+        <section id="meusCursos" class="secao content-wrapper" style="display:none;">
+            <div class="page-title-row">
+                <h1>Meus Cursos</h1>
+                <button class="btn-primary" onclick="mostrarSecao('atividades'); ativarNav(document.querySelectorAll('.nav-item')[2])">Ver submissões</button>
+            </div>
+            <hr class="section-hr">
+            <div class="table-container">
+                <table class="main-table">
+                    <thead>
+                        <tr>
+                            <th>Curso</th>
+                            <th>Carga Horária</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaMeusCursos">
+                        <tr><td colspan="3">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ── GERENCIAR ALUNOS ── -->
+        <section id="alunos" class="secao content-wrapper" style="display:none;">
+            <div class="page-title-row">
+                <h1>Gerenciar Alunos</h1>
+                <button class="btn-primary" onclick="mostrarFormAluno()">+ Cadastrar Novo Aluno</button>
+            </div>
+
+            <div id="formAluno" style="display:none;" class="form-inline-card">
+                <div class="form-inline-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr 1fr 0.5fr;">
+                    <label for="nomeAluno" class="sr-only">Nome completo</label>
+                    <input type="text" id="nomeAluno" placeholder="Nome completo" class="filter-input">
+                    <label for="emailAluno" class="sr-only">E-mail</label>
+                    <input type="email" id="emailAluno" placeholder="E-mail" class="filter-input">
+                    <label for="senhaAluno" class="sr-only">Senha</label>
+                    <input type="password" id="senhaAluno" placeholder="Senha" class="filter-input">
+                    <label for="cursoAluno" class="sr-only">Curso</label>
+                    <select id="cursoAluno" class="filter-input">
+                        <option value="">Selecione o Curso...</option>
+                    </select>
+                    <label for="horasAluno" class="sr-only">Horas adquiridas</label>
+                    <input type="number" id="horasAluno" placeholder="Horas adquiridas" class="filter-input" min="0">
+                    <button class="btn-primary" onclick="cadastrarAluno()">Salvar</button>
+                </div>
+                <div id="feedbackFormAluno" role="alert" aria-live="polite" style="display:none;" class="feedback-msg"></div>
+            </div>
+
+            <hr class="section-hr">
+
+            <div class="table-container">
+                <table class="main-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Curso</th>
+                            <th>Horas Adquiridas</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaAlunos">
+                        <tr><td colspan="5">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ── ATIVIDADES ── -->
+        <section id="atividades" class="secao content-wrapper" style="display:none;">
+            <div class="page-title-row">
+                <h1>Atividades</h1>
+            </div>
+            <hr class="section-hr">
+            <div class="table-container">
+                <table class="main-table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Aluno</th>
+                            <th>Atividade</th>
+                            <th>Data</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaAtividades">
+                        <tr><td colspan="5">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ── VALIDAÇÃO ── -->
+        <section id="validacao" class="secao content-wrapper" style="display:none;">
+            <div class="page-title-row">
+                <h1>Validação de Atividades</h1>
+            </div>
+            <hr class="section-hr">
+            <div id="listaValidacao" class="card-list"></div>
+        </section>
+
+        <!-- ── MÉTRICAS ── -->
+        <section id="metricas" class="secao content-wrapper" style="display:none;">
+            <h2 class="section-title">Dashboard de Métricas</h2>
+            <p class="section-subtitle">Métricas por Curso</p>
+            <div id="metricasContainer" class="metrics-por-curso-container">
+                <p>Carregando métricas...</p>
+            </div>
+
+            <!-- ====== INSIGHTS & IA ====== -->
+    <div class="page-title-row" style="margin-top: 1.5rem;">
+        <h2 class="section-title">Insights &amp; IA</h2>
+        <button class="btn-primary" onclick="atualizarInsightsCoordenador()">🔄 Atualizar Insights</button>
+    </div>
+    <p class="section-subtitle">Análises automáticas geradas pela camada de Data Science.</p>
+
+    <div class="ds-grid" style="margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+        <div class="metric-card" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+            <span class="metric-label">Submissões Pendentes</span>
+            <span id="dsCoordPendentes" style="font-size: 1.4rem; font-weight: 700;">—</span>
+        </div>
+        <div class="metric-card" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+            <span class="metric-label">Taxa de Aprovação</span>
+            <span id="dsCoordAprovacao" style="font-size: 1.4rem; font-weight: 700;">—</span>
+        </div>
+        <div class="metric-card" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+            <span class="metric-label">Taxa de Rejeição</span>
+            <span id="dsCoordRejeicao" style="font-size: 1.4rem; font-weight: 700;">—</span>
+        </div>
+        <div class="metric-card" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+            <span class="metric-label">Tempo Médio de Validação</span>
+            <span id="dsCoordTempoMedio" style="font-size: 1.4rem; font-weight: 700;">—</span>
+        </div>
+    </div>
+
+    <div class="activities-card" style="margin-top: 1rem;">
+        <h3>Alunos em Risco</h3>
+        <div id="dsCoordRiscos">Carregando...</div>
+    </div>
+
+    <div class="activities-card" style="margin-top: 1rem;">
+        <h3>Categorias com Mais Rejeição</h3>
+        <div id="dsCoordCategorias">Carregando...</div>
+    </div>
+
+    <div class="activities-card" style="margin-top: 1rem;">
+        <h3>Recomendações Automáticas</h3>
+        <div id="dsCoordRecomendacoes">Carregando...</div>
+    </div>
+
+    <div class="activities-card" style="margin-top: 1rem;">
+        <h3>Insights do Sistema</h3>
+        <div id="dsCoordInsights">Carregando...</div>
+    </div>
+
+        </section>
+
+        <!-- ── NOTIFICAÇÕES ── -->
+        <section id="notificacoes" class="secao content-wrapper" style="display:none;">
+            <div class="notif-page-header">
+                <h2>Notificações</h2>
+            </div>
+            <div id="listaNotificacoesCoordenador" class="notification-list"></div>
+        </section>
+    </main>
+
+    <script src="coordenador.js"></script>
+    <script>
+        function ativarNav(el) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+        }
+        function abrirSidebar() {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('overlay').classList.add('show');
+        }
+        function fecharSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('overlay').classList.remove('show');
+        }
+    </script>
+</body>
+</html>

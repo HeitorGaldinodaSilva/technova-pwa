@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadWeb - Gestão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="adm.css">
+
+</head>
+<body>
+
+    <!-- OVERLAY -->
+    <div class="sidebar-overlay" id="overlay" onclick="fecharSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" aria-label="Menu de navegação">
+        <div class="logo-area">
+            <img src="logo.png" class="logotipo" alt="TechNova Faculdade">
+        </div>
+        <nav aria-label="Menu principal">
+            <button class="nav-item" type="button" onclick="mostrarSecao('usuarios'); ativarNav(this); fecharSidebar()"><span></span> Gerenciar Usuários</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('cursos'); ativarNav(this); fecharSidebar()"><span></span> Gerenciar Cursos</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('coordenadores'); ativarNav(this); fecharSidebar()"><span></span> Gerenciar Coordenadores</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('regras'); ativarNav(this); fecharSidebar()"><span></span> Regras de Atividade</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('relatorios'); ativarNav(this); fecharSidebar()"><span></span> Relatórios</button>
+            <button class="nav-item" type="button" onclick="mostrarSecao('notificacoes'); ativarNav(this); fecharSidebar()"><span></span> Notificações</button>
+
+            <button class="nav-sair" type="button" onclick="window.location.href='/logout'">
+                <img src="sair.png" class="logosair" alt=""> Sair
+            </button>
+        </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main>
+        <header>
+            <button class="hamburger" id="hamburger" onclick="abrirSidebar()" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <h1>Painel Administrativo AcadWeb</h1>
+        </header>
+
+        <!-- ── USUÁRIOS ── -->
+        <section id="usuarios" class="secao content-wrapper" style="display:none;">
+            <div class="page-title-row">
+                <h1>Gerenciar Usuários</h1>
+            </div>
+            <div class="search-bar-row">
+                <label for="buscaUsuario" class="sr-only">Buscar por nome, e-mail ou curso</label>
+                <input type="text" id="buscaUsuario" placeholder="🔍  Buscar por nome, e-mail ou curso" class="filter-input search-full" oninput="buscarUsuarios()">
+                <button class="btn-secondary" onclick="limparBuscaUsuarios()">Limpar</button>
+            </div>
+            <div class="table-container">
+                <table class="main-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Tipo</th>
+                            <th>Curso</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaUsuarios"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ── RELATÓRIOS ── -->
+        <section id="relatorios" class="secao content-wrapper" style="display:none;">
+
+            <!-- Título + Exportar -->
+            <div class="page-title-row">
+                <h2>Relatórios</h2>
+                <button class="btn-exportar" onclick="exportarRelatorio()">Exportar relatório</button>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filters-row">
+                <label for="cursoRelatorio" class="sr-only">Filtrar por curso</label>
+                <select id="cursoRelatorio" class="filter-input" onchange="carregarRelatorios()">
+                    <option value="">Todos os Cursos</option>
+                </select>
+                <label for="periodoRelatorio" class="sr-only">Filtrar por período</label>
+                <select id="periodoRelatorio" class="filter-input">
+                    <option>Últimos 30 dias</option>
+                    <option>Últimos 7 dias</option>
+                    <option>Este ano</option>
+                </select>
+                <input type="text" class="filter-input" placeholder="Pesquisar..." style="flex:1;" oninput="filtrarTabelaCursos(this.value)">
+            </div>
+
+            <!-- Métricas (3 cards) -->
+            <div class="metrics-grid rel-metrics">
+                <div class="metric-card">
+                    <div class="metric-icon" style="background:#ede9fe;">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="metric-label">Alunos</div>
+                        <div class="metric-value" id="totalAlunos">—</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background:#dbeafe;">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="metric-label">Horas Acumuladas</div>
+                        <div class="metric-value" id="horasAcumuladas">—</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background:#dcfce7;">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="metric-label">Taxa de Aprovação</div>
+                        <div class="metric-value" id="taxaAprovacao">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos de Donut -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-title">Atividades Enviadas por Curso</div>
+                    <div class="chart-wrap">
+                        <canvas id="pizzaCurso" width="180" height="180"></canvas>
+                        <div class="chart-legend" id="legendCurso"></div>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Distribuição das Atividades</div>
+                    <div class="chart-wrap">
+                        <canvas id="pizzaDistribuicao" width="180" height="180"></canvas>
+                        <div class="chart-legend" id="legendDistribuicao"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabela por curso -->
+            <div class="table-card">
+                <table class="main-table">
+                    <thead>
+                        <tr>
+                            <th>Curso</th>
+                            <th>Alunos</th>
+                            <th>Atividades Enviadas</th>
+                            <th>Reprovadas</th>
+                            <th>Aprovados</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaCursos">
+                        <tr><td colspan="5" style="text-align:center;color:var(--text-light);">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ====== INSIGHTS & IA ====== -->
+            <div class="page-title-row" style="margin-top: 1.5rem;">
+                <h2>Insights &amp; IA — Visão Institucional</h2>
+                <button class="btn-exportar" onclick="atualizarInsightsAdmin()">🔄 Atualizar Insights</button>
+            </div>
+
+            <div class="metrics-grid rel-metrics">
+                <div class="metric-card">
+                    <div class="metric-icon" style="background:#ede9fe;">📚</div>
+                    <div>
+                        <div class="metric-label">Cursos Monitorados</div>
+                        <div class="metric-value" id="dsAdmCursos">—</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background:#dbeafe;">🎓</div>
+                    <div>
+                        <div class="metric-label">Alunos Ativos</div>
+                        <div class="metric-value" id="dsAdmAlunos">—</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background:#dcfce7;">📄</div>
+                    <div>
+                        <div class="metric-label">Total de Submissões</div>
+                        <div class="metric-value" id="dsAdmSubmissoes">—</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background:#fef3c7;">⏱️</div>
+                    <div>
+                        <div class="metric-label">Última Execução da Pipeline</div>
+                        <div class="metric-value" id="dsAdmPipeline" style="font-size: 16px;">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card" style="margin-top: 1.25rem;">
+                <div class="chart-title">Comparação entre Cursos</div>
+                <div class="table-card" style="margin-top: 0.75rem;">
+                    <table class="main-table">
+                        <thead>
+                            <tr><th>Curso</th><th>Submissões</th><th>Pendentes</th><th>Aprovadas</th><th>Taxa Aprov.</th><th>Tempo Médio</th></tr>
+                        </thead>
+                        <tbody id="dsAdmCursosTabela">
+                            <tr><td colspan="6" style="text-align:center;color:var(--text-light);">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="chart-card" style="margin-top: 1.25rem;">
+                <div class="chart-title">Distribuição de Risco dos Alunos</div>
+                <div id="dsAdmRiscos" style="margin-top: 0.75rem;">Carregando...</div>
+            </div>
+
+            <div class="chart-card" style="margin-top: 1.25rem;">
+                <div class="chart-title">Recomendações Estratégicas</div>
+                <div id="dsAdmRecomendacoes" style="margin-top: 0.75rem;">Carregando...</div>
+            </div>
+
+            <div class="chart-card" style="margin-top: 1.25rem;">
+                <div class="chart-title">Insights Institucionais</div>
+                <div id="dsAdmInsights" style="margin-top: 0.75rem;">Carregando...</div>
+            </div>
+
+        </section>
+
+        <!-- ── COORDENADORES ── -->
+        <section id="coordenadores" class="secao content-wrapper" style="display:none;">
+            <div class="page-title-row">
+                <h1>Gerenciar Coordenadores</h1>
+                <button class="btn-primary" onclick="mostrarFormCoord()">+ Cadastrar Novo Coordenador</button>
+            </div>
+
+            <div id="formCoord" style="display:none;" class="form-inline-card">
+                <div class="form-inline-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr 0.5fr;">
+                    <label for="nomeCoord" class="sr-only">Nome do coordenador</label>
+                    <input type="text" id="nomeCoord" placeholder="Nome" class="filter-input">
+                    <label for="emailCoord" class="sr-only">E-mail</label>
+                    <input type="email" id="emailCoord" placeholder="E-mail" class="filter-input">
+                    <label for="senhaCoord" class="sr-only">Senha</label>
+                    <input type="password" id="senhaCoord" placeholder="Senha" class="filter-input">
+                    <label for="cursoCoord" class="sr-only">Curso</label>
+                    <select id="cursoCoord" class="filter-input">
+                        <option value="">Selecione o Curso...</option>
+                    </select>
+                    <button class="btn-primary" onclick="cadastrarCoord()">Salvar</button>
+                </div>
+            </div>
+
+            <hr class="section-hr">
+
+            <!-- Filtros -->
+            <div class="filters-grid coord-filters">
+                <input type="text" id="filtroCoordNome" class="filter-input" placeholder="👤 Coordenador..." oninput="filtrarListaCoords()">
+<input type="text" id="filtroCoordCurso" class="filter-input" placeholder="📁 Curso..." oninput="filtrarListaCoords()">
+                <input type="text" id="filtroCoordBusca" class="filter-input" placeholder="🔍 Digite para pesquisar..." oninput="filtrarListaCoords()">
+            </div>
+
+            <div class="table-container">
+                <table class="main-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Cursos Vinculados</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaCoords"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ── CURSOS ── -->
+<section id="cursos" class="secao content-wrapper" style="display:none;">
+    <div class="page-title-row">
+        <h1>Gerenciar Cursos</h1>
+        <button class="btn-primary" onclick="mostrarFormulario()">+ Cadastrar Novo Curso</button>
+    </div>
+
+    <div id="formContainer" style="display:none;" class="form-inline-card">
+        <div class="form-inline-grid" style="grid-template-columns: 1fr 1fr 0.5fr;">
+            <label for="nomeCurso" class="sr-only">Nome do Curso</label>
+            <input type="text" id="nomeCurso" placeholder="Nome do Curso" class="filter-input">
+            <label for="cargaCurso" class="sr-only">Carga Horária em horas</label>
+            <input type="number" id="cargaCurso" placeholder="Carga Horária (horas)" class="filter-input">
+            <button class="btn-primary" onclick="cadastrarCurso()">Salvar</button>
+        </div>
+    </div>
+
+    <hr class="section-hr">
+
+    <div class="filters-grid cursos-filters">
+        <input type="text" id="filtroCursoCodigo" class="filter-input" placeholder="📌 Código do curso..." oninput="filtrarListaCursos()">
+        <input type="text" id="filtroCursoNome" class="filter-input" placeholder="📘 Digite o nome do curso..." oninput="filtrarListaCursos()">
+        <input type="text" id="filtroCursoBusca" class="filter-input" placeholder="🔍 Pesquisar..." oninput="filtrarListaCursos()">
+    </div>
+
+    <div class="table-container">
+        <table class="main-table">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nome do Curso</th>
+                    <th>Horas Necessárias</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="listaCursos"></tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- ── REGRAS ── -->
+        <section id="regras" class="secao content-wrapper" style="display:none;">
+            <div class="page-title-row">
+                <h1>Regras de Atividade</h1>
+                <button class="btn-primary" onclick="mostrarFormRegra()">+ Nova Regra</button>
+            </div>
+
+            <div id="formRegra" style="display:none;" class="form-inline-card">
+                <div class="form-inline-grid" style="grid-template-columns: 1fr 1fr 1fr 0.5fr;">
+                    <label for="cursoRegra" class="sr-only">Curso</label>
+                    <select id="cursoRegra" class="filter-input">
+                        <option value="">Selecione o Curso...</option>
+                    </select>
+                    <label for="categoriaRegra" class="sr-only">Categoria da atividade</label>
+                    <input type="text" id="categoriaRegra" placeholder="Categoria (ex: Estágio, Monitoria...)" class="filter-input">
+                    <label for="cargaRegra" class="sr-only">Carga horária mínima</label>
+                    <input type="number" id="cargaRegra" placeholder="Carga Horária (horas)" class="filter-input">
+                    <button class="btn-primary" onclick="cadastrarRegra()">Salvar</button>
+                </div>
+            </div>
+
+            <hr class="section-hr">
+
+            <div class="table-container">
+                <table class="main-table">
+                    <thead>
+                        <tr>
+                            <th>Curso</th>
+                            <th>Categoria</th>
+                            <th>Carga Horária</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaRegras">
+                        <tr><td colspan="4" style="text-align:center;color:var(--text-light);">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>   <!-- ← feche aqui, FORA do main ainda -->
+
+        <!-- ── NOTIFICAÇÕES ── -->
+        <section id="notificacoes" class="secao content-wrapper" style="display:none;">
+            <div class="notif-page-header">
+                <h2>Notificações</h2>
+            </div>
+            <div id="listaNotificacoesAdmin" class="notification-list"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function ativarNav(el) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function abrirSidebar() {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('overlay').classList.add('show');
+        }
+
+        function fecharSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('overlay').classList.remove('show');
+        }
+    </script>
+</body>
+</html>

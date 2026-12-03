@@ -1,0 +1,28 @@
+{
+  "name": "technova",
+  "version": "1.0.0",
+  "description": "Projeto TechNova Faculdade - versão organizada para execução local",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "check": "node --check index.js",
+    "db:admin": "node scripts/criar-admin.js",
+    "db:test": "node scripts/testar-banco.js"
+  },
+  "keywords": [],
+  "author": "Equipe TechNova",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.22.3"
+  }
+}
